@@ -1,0 +1,6 @@
+{
+  "name": "EP Event & Party Rentals",
+  "description": "Premium folding chairs, banquet tables, outdoor tents, municipal permit acquisition, and full-scale event logistics planning in Ontario.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

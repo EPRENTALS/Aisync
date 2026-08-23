@@ -1,0 +1,56 @@
+@import url('https://fonts.cdnfonts.com/css/century-gothic');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Century Gothic", CenturyGothic, AppleGothic, "URW Gothic L", "Avant Garde", sans-serif;
+  --font-serif: "Century Gothic", CenturyGothic, AppleGothic, "URW Gothic L", "Avant Garde", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom global overrides for Century Gothic typography */
+html, body {
+  font-family: "Century Gothic", CenturyGothic, AppleGothic, "URW Gothic L", "Avant Garde", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, .elegant-serif {
+  font-family: "Century Gothic", CenturyGothic, AppleGothic, "URW Gothic L", "Avant Garde", sans-serif;
+}
+
+/* Custom smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom scrollbar to match our premium slate-dark vibe */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617; /* slate-950 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b; /* slate-800 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d97706; /* amber-600 */
+}
+
+/* Spin animation for amber badge icon decoration */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
