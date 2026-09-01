@@ -22,6 +22,14 @@ export interface TentRentalOption {
   image: string;
 }
 
+export interface DecorRentalOption {
+  id: string;
+  name: string;
+  pricePerUnit: number;
+  description: string;
+  image: string;
+}
+
 export interface OntarioRegion {
   id: string;
   name: string;
@@ -37,6 +45,7 @@ export interface QuoteEstimate {
   tableCount: number;
   tentId: string;
   tentCount: number;
+  decorIds?: string[];
   layoutStyle: string;
   hasSetupAndTearDown: boolean;
   hasPermitProcess: boolean;
@@ -71,6 +80,8 @@ export interface BookingInquiry {
   tableCount: number;
   tentId: string;
   tentCount: number;
+  decorIds?: string[];
+  decorNames?: string[];
   layoutStyle: string;
   hasSetupAndTearDown: boolean;
   hasPermitProcess: boolean;

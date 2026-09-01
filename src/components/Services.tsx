@@ -1,138 +1,338 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { CHAIR_OPTIONS } from '../data';
-import { ShieldAlert, Users, Truck, Sparkles, Building2, Eye, CalendarClock } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { CHAIR_OPTIONS, TABLE_OPTIONS, TENT_OPTIONS, DECOR_OPTIONS } from '../data';
+import { Users, Truck, Shield, ShieldCheck, ArrowRight, Sparkles, Tent, Armchair, Layers, Palette } from 'lucide-react';
 
 interface ServicesProps {
   onSelectChair: (chairId: string) => void;
 }
 
 export default function Services({ onSelectChair }: ServicesProps) {
+  const [activeTab, setActiveTab] = useState<'tents' | 'chairs' | 'tables' | 'decor'>('tents');
+
   const coreLogistics = [
     {
-      icon: <Building2 className="w-6 h-6 text-amber-600" />,
-      title: 'Setup & Permit Management',
-      description: 'We draft layout plan files, communicate with local Ontario city halls, coordinate occupancy metrics, and submit structural declarations to secure noisy, tented, and mass assembly permits. Zero paperwork on your plate.'
+      icon: <Truck className="w-5 h-5 text-[#0F294A]" />,
+      title: 'Scheduled Delivery & Teardown',
+      description: 'On-time transport, careful staging & alignment, and prompt pack-down. Delivery charges based upon distance.'
     },
     {
-      icon: <Truck className="w-6 h-6 text-amber-600" />,
-      title: 'End-to-End Transport & Labor',
-      description: 'Event logistics are heavily dependent on timing. Our professional crew loads, dispatches, unloads, sets up each chair in straight lines with accurate safety spacing, and executes efficient teardown and haul-away.'
+      icon: <Users className="w-5 h-5 text-[#0F294A]" />,
+      title: 'Full Event Capacity',
+      description: 'Equipment tailored for weddings, gala dinners, corporate gatherings, and outdoor celebrations.'
     },
     {
-      icon: <Users className="w-6 h-6 text-amber-600" />,
-      title: 'Large-Scale Site Coordination',
-      description: 'For gatherings of 500 to 5,000+ attendees, we perform comprehensive ground surveys, coordinate transport paths with cities, maintain safety ingress/egress routes, and oversee seating flow.'
+      icon: <Shield className="w-5 h-5 text-[#0F294A]" />,
+      title: 'Permit Coordination (Optional Extra)',
+      description: 'Not in standard packages. Optional assistance with municipal filings, CAD maps & park approvals.'
     }
   ];
 
   return (
-    <section id="services" className="py-20 bg-slate-50 text-slate-900 relative border-b border-slate-200">
+    <section id="services" className="py-16 sm:py-20 bg-white text-[#0F294A] border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-mono font-bold tracking-widest text-amber-700 uppercase bg-amber-500/10 px-3.5 py-1.5 rounded-full border border-amber-500/20">
-            Fleet & Solutions
+        <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <span className="text-xs font-mono font-bold tracking-widest text-[#0F294A] uppercase bg-[#0F294A]/8 px-3.5 py-1.5 rounded-full border border-[#0F294A]/15">
+            Equipment & Services
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-            Unrivaled Inventory, Turnkey Operations
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0F294A] font-display">
+            Tents, Chairs, Tables & Event Decor
           </h2>
-          <p className="text-slate-600">
-            Whether hosting a waterfront wedding, a municipal summer festival, or a corporate commencement, we bridge high-volume chair inventory with complete logistics security.
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Commercial-grade event equipment, outdoor shelter, dining furniture, and ambient decor maintained to the highest presentation standards.
           </p>
+
+          {/* 4 Segmented Category Tabs */}
+          <div className="pt-4 flex justify-center">
+            <div className="inline-flex flex-wrap justify-center bg-slate-100 p-1.5 rounded-2xl border border-slate-200 gap-1 shadow-inner">
+              <button
+                type="button"
+                onClick={() => setActiveTab('tents')}
+                className={`flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  activeTab === 'tents'
+                    ? 'bg-[#0F294A] text-white shadow-sm'
+                    : 'text-slate-600 hover:text-[#0F294A] hover:bg-white/60'
+                }`}
+              >
+                <Tent className="w-3.5 h-3.5" />
+                <span>Tents & Canopies</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('chairs')}
+                className={`flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  activeTab === 'chairs'
+                    ? 'bg-[#0F294A] text-white shadow-sm'
+                    : 'text-slate-600 hover:text-[#0F294A] hover:bg-white/60'
+                }`}
+              >
+                <Armchair className="w-3.5 h-3.5" />
+                <span>Event Chairs</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('tables')}
+                className={`flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  activeTab === 'tables'
+                    ? 'bg-[#0F294A] text-white shadow-sm'
+                    : 'text-slate-600 hover:text-[#0F294A] hover:bg-white/60'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>Banquet Tables</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('decor')}
+                className={`flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  activeTab === 'decor'
+                    ? 'bg-[#0F294A] text-white shadow-sm'
+                    : 'text-slate-600 hover:text-[#0F294A] hover:bg-white/60'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Event Decor</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Chair Inventory Catalog */}
-        <div className="mb-20">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h3 className="text-xl font-bold text-slate-900 tracking-tight">Our Folding Chair Fleet</h3>
-              <p className="text-sm text-slate-600 mt-1">Immaculately maintained, steam-cleaned after each dispatch, and ready for volume placement.</p>
-            </div>
-            <span className="hidden sm:inline-block text-xs font-mono text-slate-600 bg-white px-3.5 py-1.5 rounded-lg border border-slate-200 shadow-sm">
-              Ontario Safety Standards Approved
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {CHAIR_OPTIONS.map((chair, idx) => (
+        {/* Tabbed Inventory Display */}
+        <div className="mb-16">
+          <AnimatePresence mode="wait">
+            {/* Tents Tab */}
+            {activeTab === 'tents' && (
               <motion.div
-                key={chair.id}
-                className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:border-amber-500 hover:shadow-md transition-all group flex flex-col h-full"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                key="tents-grid"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-6 max-w-4xl mx-auto"
               >
-                {/* Image Frame */}
-                <div className="relative h-60 overflow-hidden bg-slate-100">
-                  <img
-                    src={chair.image}
-                    alt={chair.name}
-                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/10 via-transparent to-transparent" />
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-amber-700 font-mono font-bold text-xs px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                    Available in Volume
+                <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-center gap-3 text-xs text-emerald-900 font-medium">
+                  <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0" />
+                  <div>
+                    <strong className="font-bold text-emerald-950">Safety Certification:</strong> Our tents are flame tested and ready for permits (CAN/ULC-S109 & NFPA 701 certified for municipal event compliance).
                   </div>
                 </div>
 
-                {/* Content Box */}
-                <div className="p-6 flex flex-col flex-grow justify-between">
-                  <div className="space-y-3">
-                    <h4 className="text-lg font-bold text-slate-900 group-hover:text-amber-600 transition-colors">
-                      {chair.name}
-                    </h4>
-                    <p className="text-sm text-slate-600 leading-relaxed min-h-[72px]">
-                      {chair.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between">
-                    <span className="text-xs font-mono text-slate-500 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                      Fleet volume: High
-                    </span>
-                    <button
-                      onClick={() => onSelectChair(chair.id)}
-                      className="bg-slate-50 hover:bg-amber-500 hover:text-slate-950 text-slate-700 font-medium text-xs px-4 py-2.5 rounded-xl border border-slate-200 transition-all flex items-center gap-1"
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {TENT_OPTIONS.filter(t => t.id !== 'none').map((tent) => (
+                    <div
+                      key={tent.id}
+                      className="bg-[#F8FAFC] border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
                     >
-                      Choose & Calculate
-                    </button>
-                  </div>
+                      <div className="relative h-52 overflow-hidden bg-slate-100">
+                        <img
+                          src={tent.image}
+                          alt={tent.name}
+                          className="object-cover w-full h-full"
+                          referrerPolicy="no-referrer"
+                        />
+                        <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-md text-emerald-800 font-mono font-bold text-xs px-2.5 py-1 rounded-lg border border-emerald-200 shadow-xs flex items-center gap-1">
+                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+                          <span>Flame Tested & Permit Ready</span>
+                        </div>
+                      </div>
+
+                      <div className="p-5 flex flex-col flex-grow justify-between bg-white space-y-4">
+                        <div>
+                          <h4 className="text-base font-bold text-[#0F294A] font-display">{tent.name}</h4>
+                          <p className="text-xs text-slate-600 mt-1 leading-relaxed">{tent.description}</p>
+                        </div>
+
+                        <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                          <span className="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                            Setup & Anchoring Available
+                          </span>
+                          <a
+                            href="#booking-section"
+                            className="bg-[#0F294A] hover:bg-[#163A66] text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+                          >
+                            <span>Add to Quote</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </motion.div>
-            ))}
-          </div>
+            )}
+
+            {/* Chairs Tab */}
+            {activeTab === 'chairs' && (
+              <motion.div
+                key="chairs-grid"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.25 }}
+                className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto"
+              >
+                {CHAIR_OPTIONS.map((chair) => (
+                  <div
+                    key={chair.id}
+                    className="bg-[#F8FAFC] border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                  >
+                    <div className="relative h-52 overflow-hidden bg-slate-100">
+                      <img
+                        src={chair.image}
+                        alt={chair.name}
+                        className="object-cover w-full h-full"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-md text-[#0F294A] font-mono font-bold text-xs px-2.5 py-1 rounded-lg border border-slate-200 shadow-xs">
+                        Steam Sanitized
+                      </div>
+                    </div>
+
+                    <div className="p-5 flex flex-col flex-grow justify-between bg-white space-y-4">
+                      <div>
+                        <h4 className="text-base font-bold text-[#0F294A] font-display">{chair.name}</h4>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">{chair.description}</p>
+                      </div>
+
+                      <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span className="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                          Available for Delivery
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => onSelectChair(chair.id)}
+                          className="bg-[#0F294A] hover:bg-[#163A66] text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+                        >
+                          <span>Select & Inquire</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+
+            {/* Tables Tab */}
+            {activeTab === 'tables' && (
+              <motion.div
+                key="tables-grid"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.25 }}
+                className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto"
+              >
+                {TABLE_OPTIONS.map((table) => (
+                  <div
+                    key={table.id}
+                    className="bg-[#F8FAFC] border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                  >
+                    <div className="relative h-44 overflow-hidden bg-slate-100">
+                      <img
+                        src={table.image}
+                        alt={table.name}
+                        className="object-cover w-full h-full"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-md text-[#0F294A] font-mono font-bold text-xs px-2.5 py-1 rounded-lg border border-slate-200 shadow-xs">
+                        Commercial Grade
+                      </div>
+                    </div>
+
+                    <div className="p-4 flex flex-col flex-grow justify-between bg-white space-y-3">
+                      <div>
+                        <h4 className="text-sm font-bold text-[#0F294A] font-display">{table.name}</h4>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">{table.description}</p>
+                      </div>
+
+                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span className="text-[11px] font-mono text-slate-500">Sturdy & Stable</span>
+                        <a
+                          href="#booking-section"
+                          className="bg-[#0F294A] hover:bg-[#163A66] text-white font-bold text-xs px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 cursor-pointer"
+                        >
+                          <span>Add to Quote</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+
+            {/* Event Decor Tab */}
+            {activeTab === 'decor' && (
+              <motion.div
+                key="decor-grid"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.25 }}
+                className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto"
+              >
+                {DECOR_OPTIONS.map((decor) => (
+                  <div
+                    key={decor.id}
+                    className="bg-[#F8FAFC] border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                  >
+                    <div className="relative h-44 overflow-hidden bg-slate-100">
+                      <img
+                        src={decor.image}
+                        alt={decor.name}
+                        className="object-cover w-full h-full"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-md text-[#0F294A] font-mono font-bold text-xs px-2.5 py-1 rounded-lg border border-slate-200 shadow-xs">
+                        Event Styling
+                      </div>
+                    </div>
+
+                    <div className="p-4 flex flex-col flex-grow justify-between bg-white space-y-3">
+                      <div>
+                        <h4 className="text-sm font-bold text-[#0F294A] font-display">{decor.name}</h4>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">{decor.description}</p>
+                      </div>
+
+                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span className="text-[11px] font-mono text-slate-500">Full Setup</span>
+                        <a
+                          href="#booking-section"
+                          className="bg-[#0F294A] hover:bg-[#163A66] text-white font-bold text-xs px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 cursor-pointer"
+                        >
+                          <span>Add to Quote</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
-        {/* Core Services Logistics Grid */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 shadow-sm">
-          <div className="max-w-3xl">
-            <span className="text-xs font-mono text-amber-700 uppercase tracking-widest font-semibold flex items-center gap-1.5 mb-2">
-              <CalendarClock className="w-4 h-4 text-amber-600" /> Comprehensive Site Solutions
-            </span>
-            <h3 className="text-2xl font-bold text-slate-900 tracking-tight mb-4">
-              Ontario Event Permit & Complete Physical Logistics
-            </h3>
-            <p className="text-slate-600 text-sm leading-relaxed mb-10">
-              Renting folding chairs is simple, but managing municipal compliance, site maps, loading docks, and rapid labor setup during active city celebrations requires strict operational expertise. We do the full heavy-lifting.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {coreLogistics.map((srv, idx) => (
-              <div key={idx} className="space-y-4">
-                <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl w-fit">
-                  {srv.icon}
+        {/* 3-Column Logistics Strip */}
+        <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {coreLogistics.map((item, idx) => (
+              <div key={idx} className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-2">
+                <div className="bg-[#0F294A]/8 border border-[#0F294A]/10 p-2.5 rounded-lg w-fit">
+                  {item.icon}
                 </div>
-                <h4 className="text-lg font-bold text-slate-900">{srv.title}</h4>
-                <p className="text-xs text-slate-600 leading-relaxed">{srv.description}</p>
+                <h4 className="text-sm font-bold text-[#0F294A] font-display">{item.title}</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">{item.description}</p>
               </div>
             ))}
+          </div>
+
+          <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between flex-wrap gap-2 text-xs text-slate-500 font-mono">
+            <span className="flex items-center gap-1.5">
+              <Truck className="w-3.5 h-3.5 text-[#0F294A]" />
+              <strong>Note:</strong> Delivery charges are calculated based upon distance to the venue.
+            </span>
+            <span>Permit assistance quoted separately on request.</span>
           </div>
         </div>
 
@@ -140,3 +340,4 @@ export default function Services({ onSelectChair }: ServicesProps) {
     </section>
   );
 }
+

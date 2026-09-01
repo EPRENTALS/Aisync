@@ -130,20 +130,20 @@ export default function AdminPortal({
   // Secure entry wall
   if (!isAuthorized) {
     return (
-      <div className="py-24 bg-slate-50 text-slate-900 min-h-[80vh] flex items-center justify-center px-4">
+      <div className="py-24 bg-[#F8FAFC] text-[#0F294A] min-h-[80vh] flex items-center justify-center px-4">
         <motion.div 
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white border border-slate-200 p-8 rounded-3xl max-w-md w-full space-y-6 shadow-lg text-center"
+          className="bg-white border border-slate-200 p-8 rounded-3xl max-w-md w-full space-y-6 shadow-xl text-center"
         >
-          <div className="mx-auto bg-amber-50 text-amber-700 p-4 rounded-full border border-amber-200 w-fit mb-2">
+          <div className="mx-auto bg-[#0F294A]/10 text-[#0F294A] p-4 rounded-full border border-[#0F294A]/20 w-fit mb-2">
             <Lock className="w-8 h-8" />
           </div>
           
           <div className="space-y-2">
-            <h3 className="text-xl font-bold tracking-tight text-slate-900">Operations Authorization</h3>
+            <h3 className="text-2xl font-black tracking-tight text-[#0F294A] font-display">Owner Operations Authorization</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              This terminal is reserved for EP Event & Party Rentals dispatch managers to organize inventory routing and municipal permits.
+              This portal is reserved for EP Event & Party Rentals managers to organize inventory routing and municipal permits.
             </p>
           </div>
 
@@ -159,7 +159,7 @@ export default function AdminPortal({
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
                 placeholder="••••"
-                className="w-full text-center bg-slate-50 border border-slate-200 rounded-xl py-3 text-lg font-mono tracking-widest text-slate-900 focus:outline-none focus:border-amber-500 placeholder:text-slate-400"
+                className="w-full text-center bg-[#F8FAFC] border border-slate-200 rounded-xl py-3 text-lg font-mono tracking-widest text-[#0F294A] focus:outline-none focus:border-[#0F294A] placeholder:text-slate-400"
               />
             </div>
 
@@ -171,7 +171,7 @@ export default function AdminPortal({
 
             <button
               type="submit"
-              className="w-full bg-amber-500 hover:bg-amber-600 hover:text-white text-slate-950 font-bold py-3 rounded-xl transition-colors text-sm cursor-pointer shadow-sm"
+              className="w-full bg-[#0F294A] hover:bg-[#163A66] text-white font-bold py-3 rounded-xl transition-colors text-sm cursor-pointer shadow-sm"
             >
               Unlock Dashboard
             </button>
@@ -187,24 +187,24 @@ export default function AdminPortal({
   }
 
   return (
-    <div className="py-12 bg-slate-100 text-slate-900 min-h-screen">
+    <div className="py-12 bg-[#F8FAFC] text-[#0F294A] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* Upper Header Row */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-slate-200">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0F294A] tracking-tight font-display">
               Ontario Fleet & Lead Operations
             </h2>
             <p className="text-xs text-slate-500 font-mono mt-1">
-              Terminal Active • Dispatching from Toronto, London, and Ottawa
+              Active Dispatch • Managing GTA, Golden Horseshoe, and London Fleets
             </p>
           </div>
           
           <div className="flex gap-3">
             <button
               onClick={onAddSampleLead}
-              className="bg-amber-500 text-slate-950 hover:bg-amber-600 hover:text-white font-bold px-4 py-2.5 rounded-xl text-xs transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="bg-[#0F294A] text-white hover:bg-[#163A66] font-bold px-4 py-2.5 rounded-xl text-xs transition-all flex items-center gap-1.5 cursor-pointer shadow-sm font-mono"
             >
               <FileSpreadsheet className="w-4 h-4" /> Simulate Local Request
             </button>
@@ -212,7 +212,7 @@ export default function AdminPortal({
               onClick={() => setIsAuthorized(false)}
               className="bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 px-4 py-2.5 rounded-xl text-xs font-mono transition-colors shadow-sm cursor-pointer"
             >
-              Lock Terminal
+              Lock Portal
             </button>
           </div>
         </div>
@@ -221,24 +221,24 @@ export default function AdminPortal({
         <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
           <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
             <div className="flex items-center gap-3">
-              <div className="bg-amber-50 text-amber-700 p-2.5 rounded-xl border border-amber-200">
+              <div className="bg-[#0F294A]/10 text-[#0F294A] p-2.5 rounded-xl border border-[#0F294A]/20">
                 <Mail className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-slate-800">
+                  <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-[#0F294A]">
                     Ontario Operations Email Pipeline
                   </h4>
                   <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold border ${
                     emailStatus?.isConfigured 
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-                      : 'bg-amber-50 text-amber-800 border-amber-200'
+                      : 'bg-[#0F294A]/10 text-[#0F294A] border-[#0F294A]/20'
                   }`}>
                     {emailStatus?.activeProvider || 'Loading status...'}
                   </span>
                 </div>
                 <p className="text-xs text-slate-500 font-mono mt-0.5">
-                  Target Recipient: <span className="font-bold text-slate-700">info@eprentals.ca</span>
+                  Target Recipient: <span className="font-bold text-[#0F294A]">info@eprentals.ca</span>
                   {emailStatus?.smtpHost && ` • Host: ${emailStatus.smtpHost}`}
                 </p>
               </div>
@@ -552,17 +552,27 @@ export default function AdminPortal({
                         </div>
                       </>
                     )}
+                    {selectedInquiry.decorNames && selectedInquiry.decorNames.length > 0 && (
+                      <div className="flex justify-between text-slate-600 border-t border-slate-200/40 pt-1.5">
+                        <span>Event Decor:</span>
+                        <span className="text-slate-900 font-medium">{selectedInquiry.decorNames.join(', ')}</span>
+                      </div>
+                    )}
                     <div className="flex justify-between text-slate-600 border-t border-slate-200/40 pt-1.5">
                       <span>Setup & Labor:</span>
                       <span className="text-slate-900 font-medium">{selectedInquiry.hasSetupAndTearDown ? '✅ Required' : '❌ Self setup'}</span>
                     </div>
                     <div className="flex justify-between text-slate-600">
-                      <span>Permits filing:</span>
-                      <span className="text-slate-900 font-medium">{selectedInquiry.hasPermitProcess ? '✅ Securing' : '❌ Not selected'}</span>
+                      <span>Permits (Optional Extra):</span>
+                      <span className="text-slate-900 font-medium">{selectedInquiry.hasPermitProcess ? '✅ Quoted as Extra' : '❌ Standard (Not included)'}</span>
                     </div>
                     <div className="flex justify-between text-slate-650">
                       <span>Site & Logistics:</span>
                       <span className="text-slate-900 font-medium">{selectedInquiry.hasFullLogistics ? '✅ Fully Managed' : '❌ Transport only'}</span>
+                    </div>
+                    <div className="flex justify-between text-slate-600 border-t border-slate-200/40 pt-1.5">
+                      <span>Delivery & Transport:</span>
+                      <span className="text-slate-900 font-mono text-[11px]">Charges based upon distance</span>
                     </div>
                   </div>
                 </div>

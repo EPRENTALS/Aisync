@@ -1,49 +1,45 @@
-import { ChairRentalOption, TableRentalOption, TentRentalOption, OntarioRegion, BookingInquiry } from './types';
+import { ChairRentalOption, TableRentalOption, TentRentalOption, DecorRentalOption, OntarioRegion, BookingInquiry } from './types';
+import highPeakTentImage from './assets/images/rectangle_peak_tent_1788005597602.jpg';
+import whiteFanBackChairImage from './assets/images/white_fan_back_chair_1788005684221.jpg';
+import whiteFlatBackChairImage from './assets/images/white_flat_back_chair_1788005697983.jpg';
 
 export const CHAIR_OPTIONS: ChairRentalOption[] = [
   {
-    id: 'white-resin',
-    name: 'White Resin Wedding Folding Chair',
-    pricePerUnit: 3.50,
-    description: 'Premium resin with padded vinyl seat. Ideal for upscale outdoor weddings, banquets, and garden parties. Elegant, comfortable, and weather-resistant.',
-    image: 'https://images.unsplash.com/photo-1517263904008-797480d25147?auto=format&fit=crop&q=80&w=600'
+    id: 'white-fan-back',
+    name: 'White Fan-Back Folding Chair',
+    pricePerUnit: 2.25,
+    description: 'Elegant fan-back sunburst ventilated design with reinforced white tubular steel frame. Ideal for outdoor ceremonies, weddings, garden parties, and upscale event seating.',
+    image: whiteFanBackChairImage
   },
   {
-    id: 'black-padded',
-    name: 'Black Resin Formal Folding Chair',
-    pricePerUnit: 3.25,
-    description: 'Sleek black resin finish with a padded seat. Exceptional for corporate gala dinners, commencement stages, and modern dark-themed receptions.',
-    image: 'https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&q=80&w=600'
-  },
-  {
-    id: 'classic-poly',
-    name: 'Commercial Poly Folding Chair',
+    id: 'white-flat-back',
+    name: 'White Flat-Back Folding Chair',
     pricePerUnit: 1.85,
-    description: 'Heavy-duty steel frame with textured plastic seat. High weight capacity, highly reliable, and optimized for mass outdoor festivals and community rallies.',
-    image: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=600'
+    description: 'Classic streamlined flat-back styling with smooth contoured seat and heavy-duty white folding steel frame. Perfect for banquets, festivals, receptions, and versatile gatherings.',
+    image: whiteFlatBackChairImage
   }
 ];
 
 export const TABLE_OPTIONS: TableRentalOption[] = [
   {
     id: 'round-banquet',
-    name: '60" Round Banquet Table',
+    name: 'Round Banquet Dining Table',
     pricePerUnit: 14.50,
-    description: 'High-density commercial wood table. Comfortably seats 8-10 guests. Heavy-duty folding legs with secure lock mechanism.',
+    description: 'Commercial wooden dining table with sturdy folding legs. Ideal for seated dinners, galas, weddings, and formal banquets.',
     image: 'https://images.unsplash.com/photo-1544207613-2486a34de817?auto=format&fit=crop&q=80&w=600'
   },
   {
     id: 'rect-trestle',
-    name: '8\' Rectangular Trestle Table',
+    name: 'Rectangular Banquet Table',
     pricePerUnit: 12.00,
-    description: 'Sturdy banquet table perfect for head tables, buffet lines, displays, or long-row seating (seats 8-10).',
+    description: 'Versatile folding banquet table perfect for head tables, buffet lines, bar setups, registration, or long-row dining.',
     image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=600'
   },
   {
     id: 'cocktail-highboy',
-    name: '30" Round Cocktail Highboy',
+    name: 'Cocktail Standing Highboy Table',
     pricePerUnit: 11.00,
-    description: 'Ideal height for stand-up mingling and social hours. Can be used with barstools or standard standing height.',
+    description: 'Elevated pedestal cocktail table designed for stand-up mingling, cocktail receptions, and outdoor patio lounges.',
     image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&q=80&w=600'
   }
 ];
@@ -53,29 +49,46 @@ export const TENT_OPTIONS: TentRentalOption[] = [
     id: 'none',
     name: 'No Tent Needed',
     pricePerUnit: 0.00,
-    description: 'No tent installation required.',
+    description: 'No tent or canopy shelter required for this event.',
     image: ''
   },
   {
-    id: 'frame-tent-20x20',
-    name: '20\' x 20\' High-Peak Frame Tent',
+    id: 'high-peak-tent',
+    name: 'High-Peak Event Tent',
     pricePerUnit: 450.00,
-    description: 'Professional high-peak tension top frame tent. No center poles, maximizing interior layout space. Perfect for 40-50 guests.',
-    image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&q=80&w=600'
+    description: 'Professional high-peak tension canopy structure. Our tents are flame tested and ready for permits (CAN/ULC-S109 & NFPA 701 certified), featuring elegant weather-resistant fabric.',
+    image: highPeakTentImage
   },
   {
-    id: 'marquee-tent-20x40',
-    name: '20\' x 40\' Elite Marquee Tent',
+    id: 'canopy-tent',
+    name: 'Commercial Canopy Marquee Tent',
     pricePerUnit: 850.00,
-    description: 'Elegant larger frame structure. Ideal for outdoor wedding banquets, buffet coverage, or weather protection for up to 100 guests.',
+    description: 'Commercial canopy marquee structure. Our tents are flame tested and ready for permits, ideal for outdoor banquets, wedding ceremonies, buffet coverage, or general shelter.',
     image: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=600'
+  }
+];
+
+export const DECOR_OPTIONS: DecorRentalOption[] = [
+  {
+    id: 'ambient-lighting',
+    name: 'Ambient Bistro & Perimeter Lighting',
+    pricePerUnit: 150.00,
+    description: 'Warm string lighting, perimeter illumination, and tent ambient lighting to create an inviting evening atmosphere.',
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=600'
   },
   {
-    id: 'pavilion-tent-40x60',
-    name: '40\' x 60\' Grand Pavilion Pole Tent',
-    pricePerUnit: 1850.00,
-    description: 'Premium massive tension pole tent. Sculpted high peaks for a gorgeous dramatic event space. Accommodates up to 250-300 seated guests.',
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=600'
+    id: 'table-linens',
+    name: 'Premium Table Linens & Drapery',
+    pricePerUnit: 80.00,
+    description: 'Crisp, full-length tablecloths, table runners, and elegant fabric drapery for a polished, cohesive presentation.',
+    image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=600'
+  },
+  {
+    id: 'arch-stanchions',
+    name: 'Ceremony Arch & Crowd Stanchions',
+    pricePerUnit: 120.00,
+    description: 'Decorative ceremony arch frameworks and polished stanchions with velvet ropes for photo zones and VIP entryways.',
+    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=600'
   }
 ];
 
@@ -84,36 +97,22 @@ export const ONTARIO_REGIONS: OntarioRegion[] = [
     id: 'gta',
     name: 'Greater Toronto Area (GTA)',
     permitLeadTimeDays: 21,
-    avgPermitFee: 350,
-    municipalNotes: 'Requires a standard noise and occupancy permit if exceeding 100 guests in municipal parks. Tight transport routing due to city center access.'
-  },
-  {
-    id: 'ottawa',
-    name: 'Eastern Ontario / Ottawa',
-    permitLeadTimeDays: 30,
-    avgPermitFee: 400,
-    municipalNotes: 'Requires federal capital area approvals in designated zones. High security and logistics protocol compliance needed.'
+    avgPermitFee: 0,
+    municipalNotes: 'Permits available based on requirements for Toronto, Mississauga, Markham, and York region venues.'
   },
   {
     id: 'golden-horseshoe',
     name: 'Golden Horseshoe (Hamilton / Niagara / Halton)',
     permitLeadTimeDays: 14,
-    avgPermitFee: 250,
-    municipalNotes: 'Niagara-on-the-Lake requires specific conservation authority clearance for tented or large structures. Great landscape scenery.'
+    avgPermitFee: 0,
+    municipalNotes: 'Permits available based on requirements for conservation areas, municipal parks, and waterfronts.'
   },
   {
     id: 'southwestern',
     name: 'Southwestern Ontario (London / Windsor)',
     permitLeadTimeDays: 14,
-    avgPermitFee: 200,
-    municipalNotes: 'Relatively straightforward process. High demand in farm and private estates; require specialized terrain-aware setup crews.'
-  },
-  {
-    id: 'central-northern',
-    name: 'Central Ontario (Muskoka / Barrie / Kawarthas)',
-    permitLeadTimeDays: 14,
-    avgPermitFee: 300,
-    municipalNotes: 'Cottage country routes require precise coordinate tracking. Lake-front setups may need local environmental assessments.'
+    avgPermitFee: 0,
+    municipalNotes: 'Permits available based on requirements for private estates, fairgrounds, and community parks.'
   }
 ];
 
@@ -128,21 +127,23 @@ export const INITIAL_INQUIRIES: BookingInquiry[] = [
     endTime: '22:30',
     eventLocation: 'Oaks Garden Theatre, Niagara Falls',
     regionId: 'golden-horseshoe',
-    chairId: 'white-resin',
+    chairId: 'white-fan-back',
     chairCount: 250,
     tableId: 'round-banquet',
     tableCount: 25,
-    tentId: 'marquee-tent-20x40',
+    tentId: 'high-peak-tent',
     tentCount: 1,
+    decorIds: ['table-linens', 'ambient-lighting'],
+    decorNames: ['Premium Table Linens & Drapery', 'Ambient Bistro & Perimeter Lighting'],
     layoutStyle: 'banquet',
     hasSetupAndTearDown: true,
     hasPermitProcess: true,
     hasFullLogistics: false,
     estimatedTotal: 1475.00,
-    specialInstructions: 'Ceremony is overlooking the falls. Need setup completed precisely by 11:30 AM before the sun peaks. Direct coordination with venue planner.',
+    specialInstructions: 'Ceremony overlooking the gardens. Need setup completed before the sun peaks. Direct coordination with venue planner.',
     status: 'approved',
     createdAt: '2026-07-01T14:32:00.000Z',
-    adminNotes: 'Permit secured from Niagara Parks. Driver assigned for 7:00 AM dispatch.'
+    adminNotes: 'Driver assigned for early morning dispatch.'
   },
   {
     id: 'req-2',
@@ -152,21 +153,23 @@ export const INITIAL_INQUIRIES: BookingInquiry[] = [
     eventDate: '2026-09-05',
     eventLocation: 'Bloor Street West, Toronto',
     regionId: 'gta',
-    chairId: 'classic-poly',
+    chairId: 'white-flat-back',
     chairCount: 1200,
     tableId: 'rect-trestle',
     tableCount: 120,
     tentId: 'none',
     tentCount: 0,
+    decorIds: [],
+    decorNames: [],
     layoutStyle: 'grid',
     hasSetupAndTearDown: true,
     hasPermitProcess: true,
     hasFullLogistics: true,
     estimatedTotal: 4970.00,
-    specialInstructions: 'Full road closure permit is already active, but we need assistance drafting the physical barrier and chair setup plan for the municipal inspector.',
+    specialInstructions: 'Community festival. Need assistance drafting the physical layout plan for the municipal inspector.',
     status: 'pending',
     createdAt: '2026-07-06T09:15:00.000Z',
-    adminNotes: 'Reviewing physical layout map. Classic poly inventory checked and verified available.'
+    adminNotes: 'Reviewing physical layout map. White flat-back inventory checked and verified available.'
   },
   {
     id: 'req-3',
@@ -176,67 +179,71 @@ export const INITIAL_INQUIRIES: BookingInquiry[] = [
     eventDate: '2026-06-18',
     eventLocation: 'Alumni Hall Lawn, London',
     regionId: 'southwestern',
-    chairId: 'black-padded',
+    chairId: 'white-fan-back',
     chairCount: 800,
     tableId: 'round-banquet',
     tableCount: 80,
-    tentId: 'pavilion-tent-40x60',
+    tentId: 'canopy-tent',
     tentCount: 2,
+    decorIds: ['ambient-lighting'],
+    decorNames: ['Ambient Bistro & Perimeter Lighting'],
     layoutStyle: 'banquet',
     hasSetupAndTearDown: true,
     hasPermitProcess: false,
     hasFullLogistics: true,
     estimatedTotal: 3850.00,
-    specialInstructions: 'Western University will cover internal campus permits. We require formal transport and dynamic layout setup. Must handle lawn protection guidelines.',
+    specialInstructions: 'Western University will cover internal campus permits. We require formal transport and setup.',
     status: 'completed',
     createdAt: '2026-05-12T11:04:00.000Z',
-    adminNotes: 'Completed successfully. Western facilities team highly praised the quick teardown within 2 hours.'
+    adminNotes: 'Completed successfully. Facilities team highly praised the quick teardown.'
   },
   {
     id: 'req-4',
-    clientName: 'Chantal Tremblay',
-    clientEmail: 'chantal@ottawabusinesses.co',
-    clientPhone: '613-555-7734',
+    clientName: 'Daniel Kovacs',
+    clientEmail: 'daniel@hamiltongala.ca',
+    clientPhone: '905-555-7734',
     eventDate: '2026-10-10',
-    eventLocation: 'Major\'s Hill Park, Ottawa',
-    regionId: 'ottawa',
-    chairId: 'white-resin',
+    eventLocation: 'Dundurn Castle Grounds, Hamilton',
+    regionId: 'golden-horseshoe',
+    chairId: 'white-flat-back',
     chairCount: 400,
     tableId: 'cocktail-highboy',
     tableCount: 40,
-    tentId: 'frame-tent-20x20',
-    tentCount: 4,
+    tentId: 'high-peak-tent',
+    tentCount: 2,
+    decorIds: ['arch-stanchions', 'ambient-lighting'],
+    decorNames: ['Ceremony Arch & Crowd Stanchions', 'Ambient Bistro & Perimeter Lighting'],
     layoutStyle: 'banquet',
     hasSetupAndTearDown: true,
     hasPermitProcess: true,
     hasFullLogistics: true,
     estimatedTotal: 3450.00,
-    specialInstructions: 'Corporate Networking Event. National Capital Commission approvals are tedious, we desperately need you to manage the full permit and safety layout files.',
+    specialInstructions: 'Corporate Charity Gala on heritage estate lawns. Layout drawings required for municipal park department.',
     status: 'quote_sent',
     createdAt: '2026-07-07T16:45:00.000Z',
-    adminNotes: 'Quote sent with full permit planning breakdown. Waiting for client deposit payment.'
+    adminNotes: 'Quote sent with full breakdown. Waiting for client deposit payment.'
   }
 ];
 
 export const FAQS = [
   {
-    question: 'How do municipal permit rules work for outdoor gatherings in Ontario?',
-    answer: 'Any outdoor gathering using public property or holding a significant assembly (often 50-100+ guests depending on the city) generally requires a municipal Special Event Permit or Occupancy Permit. Under our Permit Management service, we draft the layout maps, coordinate with local city halls (such as Toronto, Mississauga, Ottawa, etc.), submit structural safety declarations, and secure approvals so you are completely compliant.'
+    question: 'Are municipal permits included in the standard rental package?',
+    answer: 'No, municipal permit coordination is completely optional and extra—it is not included in our standard equipment rental packages. However, if your venue, municipal park, or township requires special event permits, safety layout drawings, or noise clearances, our logistics team can handle and facilitate permits based on your specific event requirements.'
   },
   {
     question: 'What does your Full Logistics Management package cover?',
-    answer: 'It is a turnkey solution for large scale outdoor gatherings. In addition to delivering and setting up folding chairs, we perform a site survey, design detailed seating charts following fire and safety egress codes, interface with other event vendors (like audio-visual or staging), oversee transport routes, and provide on-site coordinators to manage crowd flow and seating adjustments.'
+    answer: 'It is a turnkey solution for outdoor gatherings. In addition to delivering and setting up folding chairs and tables, we perform a site survey, design detailed seating charts following fire and safety egress codes, interface with other event vendors, oversee transport routes, and provide on-site coordinators to manage setup.'
   },
   {
     question: 'What is your delivery range and minimum rental size?',
-    answer: 'We proudly serve all of Ontario! While our physical depots are strategically situated, our crews regularly travel to the GTA, Ottawa, Golden Horseshoe, Southwestern Ontario, and cottage countries like Muskoka. We specialize in bulk logistics and large-scale gatherings; our minimum order size for chair delivery starts at 50 chairs, with scaling logistics support up to several thousand.'
+    answer: 'We serve the Greater Toronto Area (GTA), the Golden Horseshoe (Hamilton, Niagara, Halton), and London / Southwestern Ontario. We specialize in event logistics and gatherings of all scales; our minimum order size starts at 50 chairs, with scaling logistics support for larger events.'
   },
   {
     question: 'Are your chairs suitable for uneven grass or soft ground?',
-    answer: 'Absolutely. Both our resin padded chairs and poly folding chairs are commercially engineered with wide, stable footwells that prevent sinking. For extremely sensitive lawns, golf courses, or wet fields, our logistics planning team can specify protective ground layouts to preserve the terrain.'
+    answer: 'Absolutely. Both our resin padded chairs and poly folding chairs are commercially engineered with wide, stable footings that prevent sinking. For sensitive lawns or park grounds, our logistics planning team can specify protective ground layouts.'
   },
   {
     question: 'How do we request setup and teardown services?',
-    answer: 'You can toggle the setup and teardown service right inside our Instant Planner. Our professional crew handles rapid unloading, spacing out according to pre-approved layout coordinates, wiping down the chairs, and executing an efficient teardown and reloading immediately after your event concludes.'
+    answer: 'You can toggle the setup and teardown service right inside our Instant Planner. Our crew handles rapid unloading, spacing out according to pre-approved layout coordinates, wiping down the equipment, and executing an efficient teardown and reloading after your event concludes.'
   }
 ];

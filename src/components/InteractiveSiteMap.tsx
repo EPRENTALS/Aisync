@@ -76,17 +76,14 @@ export default function InteractiveSiteMap({
     // 1. Tents (Drawn in background)
     const activeTent = TENT_OPTIONS.find((t) => t.id === tentId);
     if (activeTent && tentId !== 'none' && tentCount > 0) {
-      let tentW = 300;
-      let tentH = 200;
-      if (tentId === 'frame-tent-20x20') {
-        tentW = 250;
-        tentH = 250;
-      } else if (tentId === 'marquee-tent-20x40') {
+      let tentW = 320;
+      let tentH = 220;
+      if (tentId === 'high-peak-tent') {
+        tentW = 280;
+        tentH = 260;
+      } else if (tentId === 'canopy-tent') {
         tentW = 440;
-        tentH = 220;
-      } else if (tentId === 'pavilion-tent-40x60') {
-        tentW = 600;
-        tentH = 360;
+        tentH = 240;
       }
 
       // Draw tents

@@ -1,22 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import About from './components/About';
 import Services from './components/Services';
-import QuoteEstimator from './components/QuoteEstimator';
 import BookingForm from './components/BookingForm';
-import FAQ from './components/FAQ';
-import { ServiceAreasWithRouter } from './components/ServiceAreas';
 import AdminPortal from './components/AdminPortal';
 import Footer from './components/Footer';
 import { INITIAL_INQUIRIES } from './data';
-import { BookingInquiry, QuoteEstimate, InquiryStatus } from './types';
+import { BookingInquiry, InquiryStatus } from './types';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, ArrowRight, ShieldCheck, HelpCircle } from 'lucide-react';
+import { Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [showAdmin, setShowAdmin] = useState(false);
-  const [selectedChairId, setSelectedChairId] = useState('white-resin');
+  const [selectedChairId, setSelectedChairId] = useState('white-fan-back');
   
   // Database State - initialized from LocalStorage or INITIAL_INQUIRIES
   const [inquiries, setInquiries] = useState<BookingInquiry[]>([]);
@@ -33,6 +31,17 @@ export default function App() {
       setInquiries(INITIAL_INQUIRIES);
       localStorage.setItem('oer_bookings', JSON.stringify(INITIAL_INQUIRIES));
     }
+
+    const handleHash = () => {
+      if (window.location.hash === '#admin' || window.location.hash === '#owner') {
+        setShowAdmin(true);
+      } else {
+        setShowAdmin(false);
+      }
+    };
+    handleHash();
+    window.addEventListener('hashchange', handleHash);
+    return () => window.removeEventListener('hashchange', handleHash);
   }, []);
 
   // Update localStorage helper
@@ -40,27 +49,6 @@ export default function App() {
     setInquiries(updatedList);
     localStorage.setItem('oer_bookings', JSON.stringify(updatedList));
   };
-
-  // State to hold quote calculations
-  const [currentQuote, setCurrentQuote] = useState<QuoteEstimate>({
-    chairId: 'white-resin',
-    chairCount: 150,
-    tableId: 'banquet-round',
-    tableCount: 0,
-    tentId: 'none',
-    tentCount: 0,
-    hasSetupAndTearDown: true,
-    hasPermitProcess: false,
-    hasFullLogistics: false,
-    regionId: 'gta',
-    subtotalChairs: 525,
-    subtotalTables: 0,
-    subtotalTents: 0,
-    setupFee: 165,
-    permitFee: 0,
-    logisticsFee: 0,
-    totalEstimate: 779.7
-  });
 
   // Handlers for section navigation
   const handleNavigate = (sectionId: string) => {
@@ -74,27 +62,10 @@ export default function App() {
     }
   };
 
-  // Handler: When user clicks "Choose & Calculate" from services catalog
+  // Handler: When user clicks "Select & Inquire" from services catalog
   const handleSelectChairFromCatalog = (chairId: string) => {
     setSelectedChairId(chairId);
-    handleNavigate('calculator');
-  };
-
-  // Handler: Quote calculated
-  const handleQuoteCalculated = (quote: QuoteEstimate) => {
-    setCurrentQuote(quote);
-  };
-
-  // Handler: Proceed to Booking details form
-  const handleProceedToBooking = () => {
-    const target = document.getElementById('booking-section');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      // If booking section is not rendered, make sure we trigger it
-      const calculatorEl = document.getElementById('calculator');
-      calculatorEl?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-    }
+    handleNavigate('booking-section');
   };
 
   // Handler: Submission of brand new lead
@@ -131,12 +102,12 @@ export default function App() {
   };
 
   const handleAddSampleLead = () => {
-    const sampleNames = ['Arthur Pendelton', 'Clara Henderson', 'Vikas Patel', 'Gabrielle Roy'];
-    const sampleEmails = ['arthur.p@eventsontario.ca', 'clara.h@hamiltonweddings.ca', 'vik@patelconsulting.com', 'gaby.roy@ottawafest.org'];
-    const samplePhones = ['416-555-0104', '905-555-8833', '519-555-4322', '613-555-9011'];
-    const sampleLocations = ['High Park, Toronto', 'Dundurn Castle, Hamilton', 'Victoria Park, London', 'Lansdowne Park, Ottawa'];
-    const sampleRegions = ['gta', 'golden-horseshoe', 'southwestern', 'ottawa'];
-    const sampleChairs = ['white-resin', 'black-padded', 'classic-poly'];
+    const sampleNames = ['Arthur Pendelton', 'Clara Henderson', 'Vikas Patel', 'Danielle Moreau'];
+    const sampleEmails = ['arthur.p@eventsontario.ca', 'clara.h@hamiltonweddings.ca', 'vik@patelconsulting.com', 'danielle.m@niagaragala.ca'];
+    const samplePhones = ['416-555-0104', '905-555-8833', '519-555-4322', '905-555-9011'];
+    const sampleLocations = ['High Park, Toronto', 'Dundurn Castle, Hamilton', 'Victoria Park, London', 'Queenston Heights, Niagara'];
+    const sampleRegions = ['gta', 'golden-horseshoe', 'southwestern', 'golden-horseshoe'];
+    const sampleChairs = ['black-padded', 'classic-poly'];
     
     const index = Math.floor(Math.random() * sampleNames.length);
     const randomChairId = sampleChairs[Math.floor(Math.random() * sampleChairs.length)];
@@ -148,7 +119,7 @@ export default function App() {
     const isLogistics = Math.random() > 0.5;
 
     // Fast calculation mapping
-    const basePrice = randomChairId === 'white-resin' ? 3.50 : randomChairId === 'black-padded' ? 3.25 : 1.85;
+    const basePrice = randomChairId === 'black-padded' ? 3.25 : 1.85;
     const chairsCost = basePrice * randomChairCount;
     const setupCost = isSetup ? Math.max(150, randomChairCount * 1.10) : 0;
     const permitCost = isPermit ? 450 : 0;
@@ -168,47 +139,28 @@ export default function App() {
       regionId: randomRegionId,
       chairId: randomChairId,
       chairCount: randomChairCount,
-      tableId: 'banquet-round',
+      tableId: 'round-banquet',
       tableCount: tableCountVal,
-      tentId: Math.random() > 0.7 ? 'marquee-large' : 'none',
+      tentId: Math.random() > 0.7 ? 'marquee-tent-20x40' : 'none',
       tentCount: Math.random() > 0.7 ? 1 : 0,
       layoutStyle: layoutStyleVal,
       hasSetupAndTearDown: isSetup,
       hasPermitProcess: isPermit,
       hasFullLogistics: isLogistics,
       estimatedTotal: total,
-      specialInstructions: 'Automated test simulation request of logistics capabilities.',
+      specialInstructions: 'Trial inquiry for event equipment & setup.',
       status: 'pending',
       createdAt: new Date().toISOString(),
-      adminNotes: 'Simulated trial lead created from Operations Terminal.'
+      adminNotes: 'Sample lead created from Owner Portal.'
     };
 
     const updated = [mockLead, ...inquiries];
     saveToStorage(updated);
-    alert('Simulated lead added successfully! Review it in the "Pending Review" status tab.');
+    alert('Simulated inquiry added! Review it in the "Pending Review" tab.');
   };
 
-  const handleResetQuote = () => {
+  const handleResetChair = () => {
     setSelectedChairId('white-resin');
-    setCurrentQuote({
-      chairId: 'white-resin',
-      chairCount: 150,
-      tableId: 'banquet-round',
-      tableCount: 0,
-      tentId: 'none',
-      tentCount: 0,
-      hasSetupAndTearDown: true,
-      hasPermitProcess: false,
-      hasFullLogistics: false,
-      regionId: 'gta',
-      subtotalChairs: 525,
-      subtotalTables: 0,
-      subtotalTents: 0,
-      setupFee: 165,
-      permitFee: 0,
-      logisticsFee: 0,
-      totalEstimate: 779.7
-    });
   };
 
   return (
@@ -218,9 +170,6 @@ export default function App() {
       <Navbar 
         onNavigate={handleNavigate} 
         activeSection={activeSection}
-        showAdmin={showAdmin}
-        setShowAdmin={setShowAdmin}
-        inquiries={inquiries}
       />
 
       {/* Main Container */}
@@ -235,37 +184,27 @@ export default function App() {
               transition={{ duration: 0.4 }}
             >
               {/* Alert Ribbon */}
-              <div className="bg-amber-500 text-slate-950 px-4 py-2 text-center text-xs font-mono font-bold tracking-wider flex items-center justify-center gap-1.5 uppercase select-none">
-                <Sparkles className="w-4 h-4 animate-spin-slow" />
-                Special: Book your large scale seating setup for late summer 2026 & save on permit processing fees!
-                <ArrowRight className="w-3.5 h-3.5 hidden sm:inline" />
+              <div className="bg-[#0F294A] text-white px-4 py-2 text-center text-xs font-mono font-medium tracking-wider flex items-center justify-center gap-2 uppercase select-none border-b border-white/10 shadow-xs">
+                <Sparkles className="w-4 h-4 text-white/90" />
+                <span>Ontario 2026 Event Season: Turnkey Chairs, Tables, Flame-Tested Canopies & Permits</span>
+                <ArrowRight className="w-3.5 h-3.5 hidden sm:inline text-white/80" />
               </div>
 
               {/* Hero Stage */}
-              <Hero onStartPlanning={() => handleNavigate('calculator')} />
+              <Hero onStartPlanning={() => handleNavigate('booking-section')} />
+
+              {/* About Section */}
+              <About onStartInquiry={() => handleNavigate('booking-section')} />
 
               {/* Services & Chairs Directory */}
               <Services onSelectChair={handleSelectChairFromCatalog} />
 
-              {/* Quote Estimator Core */}
-              <QuoteEstimator 
-                selectedChairId={selectedChairId}
-                onQuoteCalculated={handleQuoteCalculated}
-                onProceedToBooking={handleProceedToBooking}
-              />
-
-              {/* Inquiry details form submission block */}
+              {/* Direct Inquiry & Booking Form */}
               <BookingForm 
-                quote={currentQuote}
+                selectedChairId={selectedChairId}
                 onSubmitInquiry={handleNewInquiry}
-                onReset={handleResetQuote}
+                onReset={handleResetChair}
               />
-
-              {/* Permit FAQ & Guidance */}
-              <FAQ />
-
-              {/* Service Areas Regional SEO & Logistics Profile */}
-              <ServiceAreasWithRouter />
             </motion.div>
           ) : (
             <motion.div
@@ -278,7 +217,7 @@ export default function App() {
               {/* Internal warning banner */}
               <div className="bg-slate-100 border-b border-slate-200 text-amber-700 px-4 py-2.5 text-center text-[11px] font-mono font-semibold flex items-center justify-center gap-1.5 shadow-sm">
                 <ShieldCheck className="w-4 h-4 text-amber-600" />
-                Authorized Access Only • Operating Ontario Fleet Systems Under Bylaw Compliance Codes
+                Authorized Access Only • Ontario Fleet & Dispatch Management
               </div>
 
               {/* Core Owner Lead Manager Dashboard */}

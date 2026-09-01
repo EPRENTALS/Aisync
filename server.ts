@@ -38,6 +38,7 @@ LOGISTICS & PERMITS:
 - Setup & Tear-Down Service: ${inquiry.hasSetupAndTearDown ? "YES - Required" : "No"}
 - Municipal Permit Acquisition: ${inquiry.hasPermitProcess ? "YES - Required" : "No"}
 - Full Site Logistics Management: ${inquiry.hasFullLogistics ? "YES - Required" : "No"}
+- Delivery & Transport: Charges based upon distance to event location
 
 SPECIAL INSTRUCTIONS / NOTES:
 ${inquiry.specialInstructions || "None provided"}
@@ -60,7 +61,7 @@ Reply-To: ${inquiry.clientEmail}
     
     <!-- Header -->
     <div style="background-color: #0f172a; color: #ffffff; padding: 24px; text-align: left; border-bottom: 3px solid #f59e0b;">
-      <h2 style="margin: 0 0 6px 0; font-size: 20px; color: #ffffff; letter-spacing: -0.5px;">EP Event & Party Rentals</h2>
+      <h2 style="margin: 0 0 6px 0; font-size: 20px; color: #ffffff; letter-spacing: -0.5px;">EP Event & Party Rentals Ltd</h2>
       <p style="margin: 0; font-size: 13px; color: #94a3b8; font-family: monospace;">INQUIRY DISPATCH REF: <span style="color: #fbbf24; font-weight: bold;">${inquiryId}</span></p>
     </div>
 
@@ -146,6 +147,7 @@ Reply-To: ${inquiry.clientEmail}
           <li style="margin-bottom: 6px;">Setup & Tear-down Crew: <strong>${inquiry.hasSetupAndTearDown ? '<span style="color:#059669;">INCLUDED</span>' : '<span style="color:#94a3b8;">NOT REQUESTED</span>'}</strong></li>
           <li style="margin-bottom: 6px;">Municipal Permit Acquisition: <strong>${inquiry.hasPermitProcess ? '<span style="color:#059669;">INCLUDED</span>' : '<span style="color:#94a3b8;">NOT REQUESTED</span>'}</strong></li>
           <li style="margin-bottom: 6px;">Turnkey Site Logistics Management: <strong>${inquiry.hasFullLogistics ? '<span style="color:#059669;">INCLUDED</span>' : '<span style="color:#94a3b8;">NOT REQUESTED</span>'}</strong></li>
+          <li style="margin-bottom: 6px;">Delivery & Transport: <strong>Charges based upon distance</strong></li>
         </ul>
       </div>
 
@@ -162,7 +164,7 @@ Reply-To: ${inquiry.clientEmail}
 
       <!-- Footer Action -->
       <div style="text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
-        <a href="mailto:${inquiry.clientEmail}?subject=Re:%20Quote%20Inquiry%20${inquiryId}%20-%20EP%20Event%20%26%20Party%20Rentals" style="display: inline-block; background-color: #f59e0b; color: #0f172a; font-weight: bold; text-decoration: none; padding: 12px 24px; border-radius: 10px; font-size: 13px;">
+        <a href="mailto:${inquiry.clientEmail}?subject=Re:%20Quote%20Inquiry%20${inquiryId}%20-%20EP%20Event%20%26%20Party%20Rentals%20Ltd" style="display: inline-block; background-color: #f59e0b; color: #0f172a; font-weight: bold; text-decoration: none; padding: 12px 24px; border-radius: 10px; font-size: 13px;">
           Reply to Client Directly
         </a>
       </div>
